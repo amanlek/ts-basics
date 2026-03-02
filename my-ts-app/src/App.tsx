@@ -1,11 +1,11 @@
-import "./App.css";
-import Profile from "./components/Profile";
+
+
+import ProfileParent from "./components/ProfileParent";
 
 function App() {
   return (
     <div>
-      <Profile id={1} name="Aman" email="amanlek@gmail.com" age={21} />
-      <Profile id={2} name="Rahul" email="amanlek2@gmail.com" />
+      <ProfileParent />
     </div>
   );
 }

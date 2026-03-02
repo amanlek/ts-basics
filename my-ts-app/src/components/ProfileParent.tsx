@@ -12,14 +12,12 @@ const ProfileParent = () => {
 
   /**
    * State is lifted here because:
-   * - ProfileView and ProfileEditor are sibling components
-   * - Both need access to the same profile data
-   * - This creates a single source of truth
+   * -ProfileView and ProfileEditor are sibling components, Both need access to the same profile data
    */
   const [profile, setProfile] = useState<ProfileData>({
     id: 1,
     name: "Aman",
-    email: "aman@example.com",
+    email: "aman@gmail.com",
     age: 22,
   });
 

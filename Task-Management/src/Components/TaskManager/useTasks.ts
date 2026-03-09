@@ -1,4 +1,4 @@
-import {  useState } from "react";
+import {  useCallback, useState } from "react";
 import type { Task } from "./task";
 import dayjs from "dayjs";
 
@@ -14,9 +14,9 @@ function useTasks() {
     setTasks((prev) => [...prev, newTask]);
   };
 
-  const deleteTask = (id: number) => {
+  const deleteTask = useCallback((id: number) => {
     setTasks((prev) => prev.filter((task) => task.id !== id));
-  };
+  },[]);
 
   return { tasks, addTask, deleteTask };
 }

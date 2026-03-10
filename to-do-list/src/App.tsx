@@ -1,13 +1,13 @@
-import TodoApp from "./components/ToDoApp";
+import TodoApp from "./Todo/components/ToDoApp";
 
-import './App.css'
+import "./App.css";
 
 function App() {
   return (
     <>
       <TodoApp />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

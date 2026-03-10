@@ -1,6 +1,6 @@
 // 1️. Generic function
 // Returns the first element of an array
-function getFirstElement<T>(arr: T[]): T | undefined {
+function getFirstElement<M>(arr: M[]): M | undefined {
   return arr[0];
 }
 const firstNumber = getFirstElement<number>([10, 20, 30]);
@@ -37,6 +37,7 @@ printValue("aman");
 printValue(100);
 
 
+
 // 4️. Type using Pick or Omit
 // Pick example
 type UserPreview = Pick<User, "name" | "email">;
@@ -58,6 +59,7 @@ const newUser: CreateUser = {
 console.log(newUser.id);
 
 
+
 // 5️. Enum representing user roles
 enum UserRole {
   Admin = "ADMIN",
@@ -66,5 +68,10 @@ enum UserRole {
 }
 const role = UserRole.Admin;
 console.log(role);
+
+
+const arr = () => {
+  console.log("Hello");
+}
 
 

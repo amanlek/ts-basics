@@ -1,40 +1,37 @@
-import { useState } from "react";
 import ProfileView from "./ProfileView";
 import ProfileEditor from "./ProfileEditor";
-import type {ProfileData} from "./profile.types";
 import LevelOne from "./LevelOne";
-
+import { useProfile } from "../hooks/useProfile";
+import UsersList from "./userList";
 
 
 const ProfileParent = () => {
-  
-    console.log("ProfileParent re-rendered");
+  console.log("ProfileParent re-rendered");
 
   /**
    * State is lifted here because:
-   * -ProfileView and ProfileEditor are sibling components, Both need access to the same profile data
+   * - ProfileView and ProfileEditor are sibling components
+   * - Both need access to the same profile data
    */
-  const [profile, setProfile] = useState<ProfileData>({
-    id: 1,
-    name: "Aman",
-    email: "aman@gmail.com",
-    age: 22,
-  });
-
-  const updateName = (name: string) => {
-    setProfile(prev => ({ ...prev, name }));
-  };
+  const { profile, updateName, increaseAge } = useProfile();
 
   return (
     <div>
       <h2>Profile Parent</h2>
 
-      {/* Sibling components sharing same state */}
+      {/* Sibling components sharing the same state */}
       <ProfileView profile={profile} />
-      <ProfileEditor name={profile.name} onNameChange={updateName} />
+      <ProfileEditor
+        name={profile.name}
+        age = {profile.age}
+        onNameChange={updateName}
+        onAgeChange = {increaseAge}
+      />
 
-      {/* Prop drilling example */}
+      {/* Prop drilling example (3 levels) */}
       <LevelOne profile={profile} />
+
+      <UsersList />
     </div>
   );
 };

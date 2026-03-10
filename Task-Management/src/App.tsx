@@ -1,7 +1,7 @@
 import { Layout, Typography } from "antd";
 import { Link, Route, Routes } from "react-router-dom";
 import Index from "./Components/TaskManager/Index";
-import TaskDetails from "./Components/TaskManager/TaskDetails";
+import TaskDetails from "./Components/TaskManager/pages/TaskDetails";
 import Settings from "./Components/TaskManager/pages/Settings";
 import Dashboard from "./Components/TaskManager/pages/Dashboard";
 import Stats from "./Components/TaskManager/pages/Stats";
@@ -28,12 +28,12 @@ function App() {
 
       <Content style={{ padding: "40px", flex: 1 }}>
         <Routes>
+          <Route path="/" element={<Index />} />
           <Route path="/dashboard" element={<Dashboard />}>
             <Route path="stats" element={<Stats />} />
           </Route>
-
           <Route path="/settings" element={<Settings />} />
-          <Route path="/" element={<Index />} />
+        
           <Route path="/task/:id" element={<TaskDetails />} />
         </Routes>
       </Content>

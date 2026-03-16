@@ -3,7 +3,7 @@ import { Link, Outlet } from "react-router-dom";
 
 const { Sider, Content } = Layout;
 
-export default function DashboardLayout() {
+export default function UserLayout() {
 
   return (
     <Layout style={{ minHeight: "100vh" }}>
@@ -18,6 +18,10 @@ export default function DashboardLayout() {
 
           <Menu.Item key="2">
             <Link to="settings">Settings</Link>
+          </Menu.Item>
+
+          <Menu.Item key="3">
+            <Link to="dashboard">Dashboard</Link>
           </Menu.Item>
 
         </Menu>

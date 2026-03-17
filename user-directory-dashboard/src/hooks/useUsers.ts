@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchUsers, searchUsers } from "@/api/userApi";
+import { fetchUsers, searchUsers } from "@/api/userApi/userApi";
 import type { User } from "@/types/user";
 
 const useUsers = () => {

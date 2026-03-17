@@ -6,8 +6,9 @@ interface SearchBarProps {
 
 const SearchBar = ({ onSearch }: SearchBarProps) => {
   return (
-    <Input
+    <Input.Search
       placeholder="Search users..."
+      //onSearch={}
       onChange={(e) => onSearch(e.target.value)}
       style={{ marginBottom: 20, maxWidth: 300 }}
     />

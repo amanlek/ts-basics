@@ -7,9 +7,7 @@ interface UsersTableProps {
   loading?: boolean;
 }
 
-const UsersTable = ({ users, loading }: UsersTableProps) => {
-
-  const columns: ColumnsType<User> = [
+const columns: ColumnsType<User> = [
     {
       title: "ID",
       dataIndex: "id",
@@ -41,6 +39,10 @@ const UsersTable = ({ users, loading }: UsersTableProps) => {
     ),
     },
   ];
+  
+const UsersTable = ({ users, loading }: UsersTableProps) => {
+
+  
 
   return (
     <Table

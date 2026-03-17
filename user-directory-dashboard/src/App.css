@@ -24,7 +24,7 @@
 
 .styled-table .ant-table-thead > tr > th {
   
-  color: white;
+  color: rgb(0, 0, 0);
   font-weight: 600;
   text-align: center;
 }

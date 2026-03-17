@@ -1,29 +1,26 @@
 import { Form, Input, InputNumber, Button, message, Card } from "antd";
-import { addUser } from "@/api/userApi";
+import { addUser } from "@/api/userApi/userApi";
 
 const AddUserPage = () => {
   const [form] = Form.useForm();
 
   type AddUserForm = {
-  firstName: string;
-  lastName: string;
-  age: number;
-};
+    firstName: string;
+    lastName: string;
+    age: number;
+  };
 
   const onFinish = async (values: AddUserForm) => {
-   
-      const res = await addUser(values);
-      message.success("User added successfully!");
-      console.log(res);
+    const res = await addUser(values);
+    message.success("User added successfully!");
+    console.log(res);
 
-      form.resetFields();
-    
+    form.resetFields();
   };
 
   return (
     <Card title="Add New User" style={{ maxWidth: 500, margin: "auto" }}>
       <Form form={form} layout="vertical" onFinish={onFinish}>
-        
         <Form.Item
           label="First Name"
           name="firstName"
@@ -53,7 +50,6 @@ const AddUserPage = () => {
             Add User
           </Button>
         </Form.Item>
-
       </Form>
     </Card>
   );

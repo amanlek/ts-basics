@@ -69,6 +69,7 @@ const PostTable = ({
           pageSize: limit,
           total: total,
           onChange: (page) => onPageChange(page),
+          showSizeChanger: false,
         }}
         bordered
         className="styled-table"
